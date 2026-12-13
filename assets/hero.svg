@@ -1,93 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320" viewBox="0 0 1000 320" role="img" aria-label="JAKUB KRASUSKI — Data Scientist · Energy Trading" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
-<title>JAKUB KRASUSKI — Data Scientist · Energy Trading</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="278" viewBox="0 0 840 278" role="img" aria-label="Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
+<title>Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00.</title>
 <defs>
-<linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0%" stop-color="#059669"/>
-  <stop offset="50%" stop-color="#6ee7b7"/>
-  <stop offset="100%" stop-color="#059669"/>
+<linearGradient id="back" x2="1" y2=".3">
+  <stop stop-color="#0e1c21"/><stop offset="1" stop-color="#0c2323"/>
 </linearGradient>
-<linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
-  <stop offset="50%" stop-color="#fff" stop-opacity="0.75"/>
-  <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+<linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity=".02"/>
 </linearGradient>
-<linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
-  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+<clipPath id="negative"><rect y="147.69" width="412" height="110"/></clipPath>
+<path id="prices" d="M8 115.97H24.5V109.62H41V105.7H57.5V108.74H74V109.36H90.5V108.5H107V106.77H123.5V114.43H140V128.59H156.5V147.69H173V152.04H189.5V154H206V148.77H222.5V146.32H239V120.86H255.5V103.71H272V93.32H288.5V81.58H305V75.81H321.5V62.65H338V60H354.5V60.32H371V80.39H387.5V89.55H404"/>
+<linearGradient id="scan">
+  <stop stop-color="white" stop-opacity="0"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
-<radialGradient id="glow" cx="50%" cy="32%" r="62%">
-  <stop offset="0%" stop-color="#10b981" stop-opacity="0.10"/>
-  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-</radialGradient>
-<mask id="nameMask">
-  <text x="496" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="8" text-anchor="middle" fill="#fff">JAKUB KRASUSKI</text>
-</mask>
-<path id="curve" d="M64 263.4 C70.32 264.22, 89.28 266.95, 101.91 268.32 C114.55 269.69, 127.19 270.92, 139.83 271.6 C152.46 272.28, 165.1 272.69, 177.74 272.42 C190.38 272.15, 203.01 271.46, 215.65 269.96 C228.29 268.46, 240.93 266.41, 253.57 263.4 C266.2 260.39, 278.84 255.75, 291.48 251.92 C304.12 248.09, 316.75 243.45, 329.39 240.44 C342.03 237.43, 354.67 235.38, 367.3 233.88 C379.94 232.38, 392.58 231.42, 405.22 231.42 C417.86 231.42, 430.49 232.92, 443.13 233.88 C455.77 234.84, 468.41 236.34, 481.04 237.16 C493.68 237.98, 506.32 238.8, 518.96 238.8 C531.59 238.8, 544.23 237.98, 556.87 237.16 C569.51 236.34, 582.14 235.25, 594.78 233.88 C607.42 232.51, 620.06 231.28, 632.7 228.96 C645.33 226.64, 657.97 223.08, 670.61 219.94 C683.25 216.8, 695.88 211.33, 708.52 210.1 C721.16 208.87, 733.8 210.51, 746.43 212.56 C759.07 214.61, 771.71 219.12, 784.35 222.4 C796.99 225.68, 809.62 228.96, 822.26 232.24 C834.9 235.52, 847.54 238.8, 860.17 242.08 C872.81 245.36, 885.45 248.91, 898.09 251.92 C910.72 254.93, 929.68 258.75, 936 260.12"/></defs>
+<mask id="beam" maskUnits="userSpaceOnUse" x="0" y="45" width="412" height="130">
+  <rect class="sweep" x="-90" y="45" width="90" height="130" fill="url(#scan)"/>
+</mask></defs>
 <style>:root{color-scheme:dark}
 
-.fade{animation:fade .9s ease-out}
-@keyframes fade{from{opacity:0}}
-.d1{animation-delay:.1s}.d2{animation-delay:.22s}
-
-/* Curve draws itself in; resting dashoffset is 0, i.e. fully drawn. */
-.draw{stroke-dasharray:2600;animation:draw 2.2s cubic-bezier(.4,0,.2,1) .2s}
-@keyframes draw{from{stroke-dashoffset:2600}}
-
-/* Highlight parks off the left edge of the name at rest. */
-.shimmer{animation:shimmer 7s ease-in-out 1.4s infinite}
-@keyframes shimmer{0%,12%{transform:translateX(0)}62%,100%{transform:translateX(1120px)}}
-
-/* CSS motion path, not SMIL, so reduced-motion pins the cursor at the start
-   of the curve — exactly where the resting readout says it is.
-   One keyframe per hour, placed at that hour's true arc-length fraction, so
-   the dot and its readout stay on the same sample. */
-.cursor{offset-path:path("M64 263.4 C70.32 264.22, 89.28 266.95, 101.91 268.32 C114.55 269.69, 127.19 270.92, 139.83 271.6 C152.46 272.28, 165.1 272.69, 177.74 272.42 C190.38 272.15, 203.01 271.46, 215.65 269.96 C228.29 268.46, 240.93 266.41, 253.57 263.4 C266.2 260.39, 278.84 255.75, 291.48 251.92 C304.12 248.09, 316.75 243.45, 329.39 240.44 C342.03 237.43, 354.67 235.38, 367.3 233.88 C379.94 232.38, 392.58 231.42, 405.22 231.42 C417.86 231.42, 430.49 232.92, 443.13 233.88 C455.77 234.84, 468.41 236.34, 481.04 237.16 C493.68 237.98, 506.32 238.8, 518.96 238.8 C531.59 238.8, 544.23 237.98, 556.87 237.16 C569.51 236.34, 582.14 235.25, 594.78 233.88 C607.42 232.51, 620.06 231.28, 632.7 228.96 C645.33 226.64, 657.97 223.08, 670.61 219.94 C683.25 216.8, 695.88 211.33, 708.52 210.1 C721.16 208.87, 733.8 210.51, 746.43 212.56 C759.07 214.61, 771.71 219.12, 784.35 222.4 C796.99 225.68, 809.62 228.96, 822.26 232.24 C834.9 235.52, 847.54 238.8, 860.17 242.08 C872.81 245.36, 885.45 248.91, 898.09 251.92 C910.72 254.93, 929.68 258.75, 936 260.12");offset-rotate:0deg;animation:ride 11s linear infinite}
-@keyframes ride{0%,12.7273%{offset-distance:0%}16.2846%{offset-distance:4.31%}19.8419%{offset-distance:8.61%}23.3992%{offset-distance:12.88%}26.9565%{offset-distance:17.17%}30.5138%{offset-distance:21.51%}34.0711%{offset-distance:25.98%}37.6285%{offset-distance:30.45%}41.1858%{offset-distance:34.79%}44.7431%{offset-distance:39.08%}48.3004%{offset-distance:43.37%}51.8577%{offset-distance:47.66%}55.415%{offset-distance:51.94%}58.9723%{offset-distance:56.22%}62.5296%{offset-distance:60.52%}66.087%{offset-distance:64.83%}69.6443%{offset-distance:69.23%}73.2016%{offset-distance:73.65%}76.7589%{offset-distance:77.95%}80.3162%{offset-distance:82.37%}83.8735%{offset-distance:86.79%}87.4308%{offset-distance:91.21%}90.9881%{offset-distance:95.62%}94.5455%{offset-distance:100%}100%{offset-distance:100%}}
-
-.v{opacity:0;animation-duration:11s;animation-timing-function:step-end;animation-iteration-count:infinite}
-.vA{opacity:1;animation-name:slotA}
-.vM{animation-name:slotM}
-.vZ{animation-name:slotZ}
-@keyframes slotA{0%{opacity:1}14.5059%,100%{opacity:0}}
-@keyframes slotM{0%{opacity:1}3.5573%,100%{opacity:0}}
-@keyframes slotZ{0%{opacity:1}7.2332%,100%{opacity:0}}
-
-.pulse{animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion: no-preference) {
+  .sweep { animation: pass 3.8s ease-in-out }
+  @keyframes pass { to { transform: translateX(502px) } }
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
 
-<rect width="1000" height="320" rx="14" fill="#0d1117"/>
-<rect width="1000" height="320" rx="14" fill="url(#glow)"/>
-<rect x="0.5" y="0.5" width="999" height="319" rx="14" fill="none" stroke="#30363d"/>
-
-<g class="fade">
-  <line x1="1" y1="40" x2="999" y2="40" stroke="#30363d"/>
-  <circle cx="64" cy="24.5" r="3.5" fill="#34d399" class="pulse"/>
-  <text x="77" y="28.5" font-size="11" fill="#8b949e" letter-spacing="1.6">github.com/Blizzeq</text>
-  <text x="936" y="28.5" font-size="11" fill="#8b949e" text-anchor="end" letter-spacing="1.6">Warsaw, Poland</text>
+<rect x="0.5" y="0.5" width="839" height="277" rx="13" fill="url(#back)" stroke="#41655c"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <text x="32" y="94" fill="#e6edf3" font-size="64" font-weight="700" letter-spacing="-.035em">Jakub</text><text x="32" y="154" fill="#e6edf3" font-size="64" font-weight="700" letter-spacing="-.035em">Krasuski<tspan fill="#6ee7b7">.</tspan></text>
+  <text x="32" y="194" font-size="19" fill="#a7f3d0" font-weight="500">Data Scientist · Energy Trading</text>
+  <text x="32" y="221" font-size="15" fill="#b3c3cc">Warsaw, Poland</text>
 </g>
-
-<g class="fade d1">
-  <g mask="url(#nameMask)">
-    <rect x="170" y="80" width="660" height="62" fill="url(#nameGrad)"/>
-    <rect class="shimmer" x="-70" y="80" width="180" height="62" fill="url(#shine)"/>
+<path d="M368 32V246" stroke="#41655c"/>
+<g transform="translate(396 42)">
+  <text x="0" y="0" font-size="14" fill="#e6edf3">PL day-ahead · EUR/MWh</text>
+  <text x="412" y="0" font-size="14" fill="#e6edf3" text-anchor="end">07 Jul 2024</text>
+  <text x="0" y="30" font-size="14" fill="#b3c3cc">11:00 low</text>
+  <text x="85" y="30" font-size="14" fill="#ffca98" font-weight="700">−11.51</text>
+  <text x="354" y="30" font-size="14" fill="#b3c3cc" text-anchor="end">20:00 high</text>
+  <text x="412" y="30" font-size="14" fill="#6ee7b7" text-anchor="end" font-weight="700">159.88</text>
+  <path d="M8 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="8" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">00</text>
+    <path d="M107 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="107" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">06</text>
+    <path d="M206 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="206" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">12</text>
+    <path d="M305 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="305" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">18</text>
+    <path d="M404 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="404" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">24</text>
+  <path d="M8 115.97H24.5V109.62H41V105.7H57.5V108.74H74V109.36H90.5V108.5H107V106.77H123.5V114.43H140V128.59H156.5V147.69H173V152.04H189.5V154H206V148.77H222.5V146.32H239V120.86H255.5V103.71H272V93.32H288.5V81.58H305V75.81H321.5V62.65H338V60H354.5V60.32H371V80.39H387.5V89.55H404V147.69H8Z" fill="url(#area)"/>
+  <path d="M8 147.69H404" stroke="#b3c3cc" stroke-opacity=".72"/>
+  <text x="12" y="142.69" font-size="12" fill="#b3c3cc">0</text>
+  <g fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <use href="#prices" stroke="#6ee7b7"/>
+    <use href="#prices" stroke="#ffca98" clip-path="url(#negative)"/>
+    <use href="#prices" stroke="white" stroke-width="3.4" mask="url(#beam)"/>
   </g>
-  <text x="500" y="160" font-size="14" fill="#e6edf3" text-anchor="middle" letter-spacing="3.6">Data Scientist · Energy Trading</text>
-</g>
-
-<g class="fade d2">
-  <line x1="64" y1="196" x2="64" y2="288" stroke="#064e3b" stroke-width="1" opacity="0.5"/><line x1="291.48" y1="196" x2="291.48" y2="288" stroke="#064e3b" stroke-width="1" opacity="0.5"/><line x1="518.96" y1="196" x2="518.96" y2="288" stroke="#064e3b" stroke-width="1" opacity="0.5"/><line x1="746.43" y1="196" x2="746.43" y2="288" stroke="#064e3b" stroke-width="1" opacity="0.5"/>
-  <line x1="64" y1="288" x2="936" y2="288" stroke="#30363d"/>
-  <path d="M64 263.4 C70.32 264.22, 89.28 266.95, 101.91 268.32 C114.55 269.69, 127.19 270.92, 139.83 271.6 C152.46 272.28, 165.1 272.69, 177.74 272.42 C190.38 272.15, 203.01 271.46, 215.65 269.96 C228.29 268.46, 240.93 266.41, 253.57 263.4 C266.2 260.39, 278.84 255.75, 291.48 251.92 C304.12 248.09, 316.75 243.45, 329.39 240.44 C342.03 237.43, 354.67 235.38, 367.3 233.88 C379.94 232.38, 392.58 231.42, 405.22 231.42 C417.86 231.42, 430.49 232.92, 443.13 233.88 C455.77 234.84, 468.41 236.34, 481.04 237.16 C493.68 237.98, 506.32 238.8, 518.96 238.8 C531.59 238.8, 544.23 237.98, 556.87 237.16 C569.51 236.34, 582.14 235.25, 594.78 233.88 C607.42 232.51, 620.06 231.28, 632.7 228.96 C645.33 226.64, 657.97 223.08, 670.61 219.94 C683.25 216.8, 695.88 211.33, 708.52 210.1 C721.16 208.87, 733.8 210.51, 746.43 212.56 C759.07 214.61, 771.71 219.12, 784.35 222.4 C796.99 225.68, 809.62 228.96, 822.26 232.24 C834.9 235.52, 847.54 238.8, 860.17 242.08 C872.81 245.36, 885.45 248.91, 898.09 251.92 C910.72 254.93, 929.68 258.75, 936 260.12 L936 288 L64 288 Z" fill="url(#areaFill)"/>
-  <use href="#curve" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" class="draw"/>
-  <text x="64" y="304" font-size="9" fill="#6b7280" text-anchor="middle" letter-spacing="1.2">00</text><text x="291.48" y="304" font-size="9" fill="#6b7280" text-anchor="middle" letter-spacing="1.2">06</text><text x="518.96" y="304" font-size="9" fill="#6b7280" text-anchor="middle" letter-spacing="1.2">12</text><text x="746.43" y="304" font-size="9" fill="#6b7280" text-anchor="middle" letter-spacing="1.2">18</text>
-
-  <g class="cursor">
-    <line x1="0" y1="0" x2="0" y2="-8" stroke="#6ee7b7" stroke-width="1" opacity="0.5"/>
-    <rect x="-54.1" y="-32" width="108.2" height="19" rx="5" fill="#1c2128" stroke="#065f46"/>
-    <text style="animation-delay:-11s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vA">00:00 · 239.18</text><text style="animation-delay:-9.4043s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">01:00 · 215.20</text><text style="animation-delay:-9.013s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">02:00 · 201.49</text><text style="animation-delay:-8.6217s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">03:00 · 198.35</text><text style="animation-delay:-8.2304s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">04:00 · 208.11</text><text style="animation-delay:-7.8391s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">05:00 · 239.18</text><text style="animation-delay:-7.4478s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">06:00 · 310.00</text><text style="animation-delay:-7.0565s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">07:00 · 400.14</text><text style="animation-delay:-6.6652s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">08:00 · 459.80</text><text style="animation-delay:-6.2739s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">09:00 · 483.65</text><text style="animation-delay:-5.8826s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">10:00 · 459.80</text><text style="animation-delay:-5.4913s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">11:00 · 429.25</text><text style="animation-delay:-5.1s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">12:00 · 414.51</text><text style="animation-delay:-4.7087s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">13:00 · 429.25</text><text style="animation-delay:-4.3174s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">14:00 · 459.80</text><text style="animation-delay:-3.9261s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">15:00 · 508.29</text><text style="animation-delay:-3.5348s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">16:00 · 605.27</text><text style="animation-delay:-3.1435s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">17:00 · 722.63</text><text style="animation-delay:-2.7522s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">18:00 · 692.18</text><text style="animation-delay:-2.3609s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">19:00 · 577.80</text><text style="animation-delay:-1.9696s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">20:00 · 475.61</text><text style="animation-delay:-1.5783s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">21:00 · 386.14</text><text style="animation-delay:-1.187s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vM">22:00 · 310.00</text><text style="animation-delay:-0.7957s" x="0" y="-20" font-size="10.5" fill="#a7f3d0" text-anchor="middle" class="v vZ">23:00 · 257.35</text>
-    <circle r="3.2" fill="#d1fae5"/>
+  <circle cx="197.75" cy="154" r="3.5" fill="#ffca98"/>
+  <circle cx="346.25" cy="60" r="8" fill="none" stroke="#6ee7b7"/>
+  <circle cx="346.25" cy="60" r="3.5" fill="#a7f3d0"/>
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+    <text x="0" y="206" font-size="13" fill="#b3c3cc">CEST · Bundesnetzagentur | SMARD.de · CC BY 4.0</text>
   </g>
 </g>
-
 </svg>

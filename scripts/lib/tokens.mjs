@@ -10,6 +10,11 @@ export const color = {
   text: '#e6edf3',
   muted: '#8b949e',
   dim: '#6b7280',
+  secondary: '#b3c3cc',
+  negative: '#ffca98',
+  chartStart: '#0e1c21',
+  chartEnd: '#0c2323',
+  grid: '#41655c',
 };
 
 export const emerald = {
@@ -23,21 +28,11 @@ export const emerald = {
   900: '#064e3b',
 };
 
-// Monospace everywhere. Two reasons: it matches the power-systems / terminal
-// concept, and it makes layout deterministic without embedding a font — an SVG
-// loaded through <img> on GitHub cannot fetch a webfont, so anything else would
-// render differently per platform.
+// Fixed-width numerals keep the market readouts aligned without web fonts.
 export const font =
   "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace";
 
-// Display face, used only for the name in the hero.
-//
-// Monospace is right for data and terminal text, but it is the wrong tool for
-// a headline: every glyph occupies the same box, so narrow letters like I and
-// J float in too much space and the word loses its rhythm. This resolves to
-// SF Pro on macOS, Segoe UI on Windows and Roboto elsewhere — all clean
-// grotesques. Widths differ slightly per platform, which is harmless because
-// the name is centred with text-anchor rather than measured.
+// Match the native GitHub typography for headings and prose.
 export const display =
   "system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif";
 

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="278" viewBox="0 0 840 278" role="img" aria-label="Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
+<title>Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00.</title>
+<defs>
+<linearGradient id="back" x2="1" y2=".3">
+  <stop stop-color="#0e1c21"/><stop offset="1" stop-color="#0c2323"/>
+</linearGradient>
+<linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity=".02"/>
+</linearGradient>
+<clipPath id="negative"><rect y="147.69" width="412" height="110"/></clipPath>
+<path id="prices" d="M8 115.97H24.5V109.62H41V105.7H57.5V108.74H74V109.36H90.5V108.5H107V106.77H123.5V114.43H140V128.59H156.5V147.69H173V152.04H189.5V154H206V148.77H222.5V146.32H239V120.86H255.5V103.71H272V93.32H288.5V81.58H305V75.81H321.5V62.65H338V60H354.5V60.32H371V80.39H387.5V89.55H404"/></defs>
+<style>:root{color-scheme:dark}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+
+<rect x="0.5" y="0.5" width="839" height="277" rx="13" fill="url(#back)" stroke="#41655c"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <text x="32" y="94" fill="#e6edf3" font-size="64" font-weight="700" letter-spacing="-.035em">Jakub</text><text x="32" y="154" fill="#e6edf3" font-size="64" font-weight="700" letter-spacing="-.035em">Krasuski<tspan fill="#6ee7b7">.</tspan></text>
+  <text x="32" y="194" font-size="19" fill="#a7f3d0" font-weight="500">Data Scientist · Energy Trading</text>
+  <text x="32" y="221" font-size="15" fill="#b3c3cc">Warsaw, Poland</text>
+</g>
+<path d="M368 32V246" stroke="#41655c"/>
+<g transform="translate(396 42)">
+  <text x="0" y="0" font-size="14" fill="#e6edf3">PL day-ahead · EUR/MWh</text>
+  <text x="412" y="0" font-size="14" fill="#e6edf3" text-anchor="end">07 Jul 2024</text>
+  <text x="0" y="30" font-size="14" fill="#b3c3cc">11:00 low</text>
+  <text x="85" y="30" font-size="14" fill="#ffca98" font-weight="700">−11.51</text>
+  <text x="354" y="30" font-size="14" fill="#b3c3cc" text-anchor="end">20:00 high</text>
+  <text x="412" y="30" font-size="14" fill="#6ee7b7" text-anchor="end" font-weight="700">159.88</text>
+  <path d="M8 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="8" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">00</text>
+    <path d="M107 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="107" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">06</text>
+    <path d="M206 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="206" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">12</text>
+    <path d="M305 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="305" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">18</text>
+    <path d="M404 51V160" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="404" y="178" font-size="13" fill="#b3c3cc" text-anchor="middle">24</text>
+  <path d="M8 115.97H24.5V109.62H41V105.7H57.5V108.74H74V109.36H90.5V108.5H107V106.77H123.5V114.43H140V128.59H156.5V147.69H173V152.04H189.5V154H206V148.77H222.5V146.32H239V120.86H255.5V103.71H272V93.32H288.5V81.58H305V75.81H321.5V62.65H338V60H354.5V60.32H371V80.39H387.5V89.55H404V147.69H8Z" fill="url(#area)"/>
+  <path d="M8 147.69H404" stroke="#b3c3cc" stroke-opacity=".72"/>
+  <text x="12" y="142.69" font-size="12" fill="#b3c3cc">0</text>
+  <g fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <use href="#prices" stroke="#6ee7b7"/>
+    <use href="#prices" stroke="#ffca98" clip-path="url(#negative)"/>
+  </g>
+  <circle cx="197.75" cy="154" r="3.5" fill="#ffca98"/>
+  <circle cx="346.25" cy="60" r="8" fill="none" stroke="#6ee7b7"/>
+  <circle cx="346.25" cy="60" r="3.5" fill="#a7f3d0"/>
+  <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+    <text x="0" y="206" font-size="13" fill="#b3c3cc">CEST · Bundesnetzagentur | SMARD.de · CC BY 4.0</text>
+  </g>
+</g>
+</svg>

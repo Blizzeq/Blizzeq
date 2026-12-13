@@ -1,29 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-label="GitHub activity" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
-<title>GitHub activity</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-label="5,027 Contributions (12 mo, incl. private), 39 Repos contributed to (Public · 12 mo of commits), 11 Public repos owned (Excluding forks), 5.4 Years on GitHub (Since June 2021)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
+<title>5,027 Contributions (12 mo, incl. private), 39 Repos contributed to (Public · 12 mo of commits), 11 Public repos owned (Excluding forks), 5.4 Years on GitHub (Since June 2021)</title>
 <defs></defs>
 <style>:root{color-scheme:dark}
 
-.fade{animation:fade .9s ease-out}
-@keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
-
-<rect x="0.5" y="0.5" width="999" height="141" rx="10" fill="#161b22" stroke="#30363d"/>
-
-<g class="fade" style="animation-delay:0s">
-  <text x="147.5" y="62" font-size="36" fill="#6ee7b7" text-anchor="middle" font-weight="bold">5k</text>
-  <text x="147.5" y="84" font-size="11" fill="#e6edf3" text-anchor="middle" letter-spacing="0.5">contributions</text>
-  <text x="147.5" y="100" font-size="9.5" fill="#6b7280" text-anchor="middle" letter-spacing="0.3">past 12 months · incl. private</text>
-</g><g class="fade" style="animation-delay:0.08s">
-  <text x="382.5" y="62" font-size="36" fill="#6ee7b7" text-anchor="middle" font-weight="bold">39</text>
-  <text x="382.5" y="84" font-size="11" fill="#e6edf3" text-anchor="middle" letter-spacing="0.5">repositories</text>
-  <text x="382.5" y="100" font-size="9.5" fill="#6b7280" text-anchor="middle" letter-spacing="0.3">active, past 12 months</text>
-</g><g class="fade" style="animation-delay:0.16s">
-  <text x="617.5" y="62" font-size="36" fill="#6ee7b7" text-anchor="middle" font-weight="bold">11</text>
-  <text x="617.5" y="84" font-size="11" fill="#e6edf3" text-anchor="middle" letter-spacing="0.5">public repositories</text>
-  <text x="617.5" y="100" font-size="9.5" fill="#6b7280" text-anchor="middle" letter-spacing="0.3">excluding forks</text>
-</g><g class="fade" style="animation-delay:0.24s">
-  <text x="852.5" y="62" font-size="36" fill="#6ee7b7" text-anchor="middle" font-weight="bold">5.4</text>
-  <text x="852.5" y="84" font-size="11" fill="#e6edf3" text-anchor="middle" letter-spacing="0.5">years</text>
-  <text x="852.5" y="100" font-size="9.5" fill="#6b7280" text-anchor="middle" letter-spacing="0.3">on GitHub</text>
-</g>
+<rect x="0.5" y="0.5" width="839" height="105" rx="10" fill="#0d1117" stroke="#0d1117"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+    <text x="15" y="40" font-size="32" fill="#6ee7b7" font-weight="650" letter-spacing="-1">5,027</text>
+    <text x="15" y="63" font-size="16" fill="#e6edf3" font-weight="550">Contributions</text>
+    <text x="15" y="82" font-size="14" fill="#b3c3cc">12 mo, incl. private</text>
+    <text x="225" y="40" font-size="32" fill="#6ee7b7" font-weight="650" letter-spacing="-1">39</text>
+    <text x="225" y="63" font-size="16" fill="#e6edf3" font-weight="550">Repos contributed to</text>
+    <text x="225" y="82" font-size="14" fill="#b3c3cc">Public · 12 mo of commits</text>
+    <text x="435" y="40" font-size="32" fill="#6ee7b7" font-weight="650" letter-spacing="-1">11</text>
+    <text x="435" y="63" font-size="16" fill="#e6edf3" font-weight="550">Public repos owned</text>
+    <text x="435" y="82" font-size="14" fill="#b3c3cc">Excluding forks</text>
+    <text x="645" y="40" font-size="32" fill="#6ee7b7" font-weight="650" letter-spacing="-1">5.4</text>
+    <text x="645" y="63" font-size="16" fill="#e6edf3" font-weight="550">Years on GitHub</text>
+    <text x="645" y="82" font-size="14" fill="#b3c3cc">Since June 2021</text></g>
 </svg>

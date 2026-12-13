@@ -1,30 +1,17 @@
-<div align="center">
+  <p><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1020px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-narrow-static.svg?v=8a649e06" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg?v=9cf1e2f0" /><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/hero-narrow.svg?v=2e557a21" /><img src="assets/hero.svg?v=dea3a89b" width="100%" alt="Jakub Krasuski · Data Scientist · Energy Trading. PL day-ahead prices on 2024-07-07 (CEST, EUR/MWh). Low -11.51, high 159.88." /></picture><br />
+  <sub>Chart data via <a href="https://api.energy-charts.info/price?bzn=PL&amp;start=2024-07-07&amp;end=2024-07-07">Energy-Charts</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
 
-<img src="assets/hero.svg?v=3352e5c7" alt="Jakub Krasuski — Data Scientist · Energy Trading" />
+<h2>About</h2>
 
-</div>
+<p>I build data pipelines and APIs for energy trading and reconcile data across systems. Outside work, I build tools for power markets and experiment with applied AI.</p>
 
-<h2 align="center">About</h2>
+<p><strong>Stack</strong> &nbsp; Python · SQL · dbt · Snowflake · BigQuery · GCP</p>
 
-<div align="center">
+<h2>GitHub Activity</h2>
 
-<picture><source media="(max-width: 700px)" srcset="assets/about-terminal-narrow.svg?v=716c74e8" /><img src="assets/about-terminal.svg?v=c94bb964" alt="Terminal session: whoami, current work, core stack, after-hours projects" /></picture>
+<p><picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/stats-narrow.svg?v=5dd51275" /><img src="assets/stats.svg?v=5e78f524" width="100%" alt="Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub" /></picture></p>
 
-</div>
+<h2>Contact</h2>
 
-<h2 align="center">GitHub Activity</h2>
-
-<div align="center">
-
-<picture><source media="(max-width: 700px)" srcset="assets/stats-narrow.svg?v=26862e7f" /><img src="assets/stats.svg?v=71e5f7d4" alt="Contributions, repositories touched, public repositories, and years on GitHub" /></picture>
-
-</div>
-
-<h2 align="center">Contact</h2>
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/jakub-krasuski-6aa818211/"><img src="assets/contact-linkedin.svg?v=65bc8583" alt="LinkedIn" /></a>
-<a href="mailto:kj.krasuski.mail@gmail.com"><img src="assets/contact-email.svg?v=c3b5bf05" alt="Email" /></a>
-
-</div>
+<p><a href="https://www.linkedin.com/in/jakub-krasuski-6aa818211/"><img src="assets/contact-linkedin.svg?v=7b2c8241" alt="LinkedIn" /></a>
+<a href="mailto:kj.krasuski.mail@gmail.com"><img src="assets/contact-email.svg?v=2b3d0e04" alt="kj.krasuski.mail@gmail.com" /></a></p>
