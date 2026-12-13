@@ -6,16 +6,18 @@ name: Build profile assets
 
 on:
   schedule:
-    # Refresh the summary numbers once each morning.
+    # Switch delivery days after Warsaw midnight, including summer time.
+    - cron: "7 0 * * *"
+      timezone: "Europe/Warsaw"
+    # Keep the morning stats refresh as a second attempt if prices were unavailable.
     - cron: "20 3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    # Deliberately narrow. This job commits assets/, README.md and
-    # data/github-cache.json — none of which are listed here, so it cannot
-    # retrigger itself.
+    # Generated outputs must not retrigger the job.
     paths:
       - "scripts/**"
+      - "!scripts/preview.html"
       - "data/profile.json"
       - ".github/workflows/build-assets.yml"
 
@@ -37,8 +39,9 @@ jobs:
         with:
           node-version: "22"
 
-      # No dependencies to install: the generator is plain Node with no
-      # packages, which is one fewer thing that can break a scheduled run.
+      - name: Check Warsaw delivery days
+        run: node --test scripts/market.test.mjs
+
       - name: Generate assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -48,7 +51,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets README.md data/github-cache.json
+          git add assets README.md scripts/preview.html data/github-cache.json
           if git diff --staged --quiet; then
             echo "No changes."
             exit 0

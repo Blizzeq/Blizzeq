@@ -11,17 +11,10 @@
   "about": "I build data pipelines and APIs for energy trading and reconcile data across systems. Outside work, I build tools for power markets and experiment with applied AI.",
   "stack": ["Python", "SQL", "dbt", "Snowflake", "BigQuery", "GCP"],
   "market": {
-    "date": "2024-07-07",
     "zone": "PL",
-    "timeZone": "CEST",
     "unit": "EUR/MWh",
     "source": "Bundesnetzagentur | SMARD.de",
     "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "prices": [
-      57.83, 69.41, 76.56, 71.01, 69.89, 71.45, 74.60, 60.64,
-      34.82, 0.00, -7.94, -11.51, -1.98, 2.50, 48.91, 80.19,
-      99.13, 120.53, 131.05, 155.05, 159.88, 159.30, 122.70, 106.00
-    ]
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

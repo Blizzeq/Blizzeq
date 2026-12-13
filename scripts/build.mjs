@@ -17,6 +17,7 @@ import { hero } from './cards/hero.mjs';
 import { stats as statsCard } from './cards/stats.mjs';
 import { badge } from './cards/contact.mjs';
 import { fetchAll } from './lib/github.mjs';
+import { fetchMarket } from './lib/market.mjs';
 import { esc } from './lib/svg.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +25,10 @@ const assets = join(root, 'assets');
 const cachePath = join(root, 'data', 'github-cache.json');
 
 const profile = JSON.parse(await readFile(join(root, 'data', 'profile.json'), 'utf8'));
+// Validate the delivery day before writing anything. On failure Actions
+// keeps the last published chart with its original date and reports the error.
+profile.market = await fetchMarket(profile.market);
+console.log(`· PL day-ahead: ${profile.market.date}, ${profile.market.prices.length} quarters`);
 
 async function loadStats() {
   try {
@@ -124,11 +129,10 @@ function readme() {
     return `<picture>${still}${source(narrow.join(', '), `${name}-narrow`)}<img src="assets/${name}.svg" width="100%" alt="${esc(alt)}" /></picture>`;
   }
   const { identity, market, about, stack } = profile;
-  const { zone, date, timeZone, unit, license, licenseUrl } = market;
-  const url = `https://api.energy-charts.info/price?bzn=${zone}&start=${date}&end=${date}`;
+  const { zone, date, timeZone, unit, license, licenseUrl, url } = market;
   const heroAlt = `${identity.name} · ${identity.role}. ${zone} day-ahead prices on ${date} (${timeZone}, ${unit}). Low ${Math.min(...market.prices).toFixed(2)}, high ${Math.max(...market.prices).toFixed(2)}.`;
   return `  <p>${picture('hero', heroAlt)}<br />
-  <sub>Chart data via <a href="${esc(url)}">Energy-Charts</a> · <a href="${esc(licenseUrl)}">${esc(license)}</a></sub></p>
+  <sub>15-minute prices via <a href="${esc(url)}">Energy-Charts</a> · <a href="${esc(licenseUrl)}">${esc(license)}</a></sub></p>
 
 <h2>About</h2>
 

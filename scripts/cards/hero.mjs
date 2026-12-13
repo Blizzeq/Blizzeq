@@ -1,14 +1,10 @@
-import { color, display, emerald } from '../lib/tokens.mjs';
+import { color, display, emerald, ADVANCE } from '../lib/tokens.mjs';
 import { doc, esc, n, panel, text } from '../lib/svg.mjs';
 
 const layouts = {
   desktop: { width: 840, height: 278, pad: 32, chartX: 396, chartY: 42 },
   narrow: { width: 344, height: 354, pad: 20, chartX: 20, chartY: 151 },
 };
-
-function hour(index) {
-  return `${String(index).padStart(2, '0')}:00`;
-}
 
 function price(value) {
   return value.toFixed(2).replace('-', '−');
@@ -20,33 +16,37 @@ export function hero({ identity, market }, variant = 'desktop', animated = true)
   const { width, height, pad, chartX, chartY } = layout;
   const narrow = variant === 'narrow';
   const { name, role, location } = identity;
-  const { prices, zone, unit, date, timeZone, source, license } = market;
-  if (prices.length !== 24 || !prices.every(Number.isFinite)) {
-    throw new Error('The hero requires 24 hourly prices for a regular delivery day');
-  }
+  const { prices, times, zone, unit, date, timeZone, source, license } = market;
   const day = new Intl.DateTimeFormat('en-GB', {
     day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(date));
   const low = Math.min(...prices);
   const high = Math.max(...prices);
-  const lowHour = prices.indexOf(low);
-  const highHour = prices.indexOf(high);
-  const title = `${name} · ${role} | ${zone} day-ahead, ${day}, ${timeZone}. Low ${price(low)} ${unit} at ${hour(lowHour)}, high ${price(high)} ${unit} at ${hour(highHour)}.`;
+  const lowIndex = prices.indexOf(low);
+  const highIndex = prices.indexOf(high);
+  const title = `${name} · ${role} | ${zone} day-ahead, ${day}, ${timeZone}. Low ${price(low)} ${unit} at ${times[lowIndex]}, high ${price(high)} ${unit} at ${times[highIndex]}.`;
 
   const chartWidth = width - chartX - pad;
   const step = (chartWidth - 16) / prices.length;
   const x = (i) => n(8 + step * i);
   const top = Math.max(0, high);
   const range = top - Math.min(0, low);
-  if (range === 0) throw new Error('Cannot scale a flat zero-price chart');
-  const y = (value) => n(60 + ((top - value) / range) * (narrow ? 81 : 94));
+  const y = (value) => n(60 + (range === 0 ? 0.5 : (top - value) / range) * (narrow ? 81 : 94));
   const zero = y(0);
-  // Each quote applies to its entire delivery hour, including the last one.
+  // Keep every quarter-hour at its quoted price until the next boundary.
   const line = `M${x(0)} ${y(prices[0])}` +
     prices.map((v, i) => `${i ? `V${y(v)}` : ''}H${x(i + 1)}`).join('');
-  const ticks = [0, 6, 12, 18, 24].map((i) => `
-    <path d="M${x(i)} 51V${y(Math.min(low, 0)) + 6}" stroke="${color.grid}" stroke-dasharray="1 3"/>
-    ${text(String(i).padStart(2, '0'), { x: x(i), y: narrow ? 164 : 178, size: 13, anchor: 'middle', fill: color.secondary })}`).join('');
+  const ticks = ['00', '06', '12', '18', '24'].map(label => {
+    const i = label === '24' ? prices.length : times.findIndex(t => t.startsWith(`${label}:00`));
+    return `<path d="M${x(i)} 51V${y(Math.min(low, 0)) + 6}" stroke="${color.grid}" stroke-dasharray="1 3"/>
+    ${text(label, { x: x(i), y: narrow ? 164 : 178, size: 13, anchor: 'middle', fill: color.secondary })}`;
+  }).join('\n  ');
+  const lowLabel = `${times[lowIndex]} low`;
+  const highLabel = `${times[highIndex]} high`;
+  const chars = lowLabel.length + highLabel.length + price(low).length + price(high).length + 2;
+  const size = Math.min(14, Math.floor((chartWidth - 14) / (chars * ADVANCE)));
+  const lowColor = low < 0 ? color.negative : emerald[300];
+  const highColor = high < 0 ? color.negative : emerald[300];
 
   const defs = `
 <linearGradient id="back" x2="1" y2=".3">
@@ -86,22 +86,22 @@ ${panel(width, height, { fill: 'url(#back)', stroke: color.grid, r: 13 })}
 <g transform="translate(${chartX} ${chartY})">
   ${text(`${zone} day-ahead · ${unit}`, { x: 0, y: 0, size: 14 })}
   ${text(day, { x: chartWidth, y: 0, size: 14, anchor: 'end' })}
-  ${text(`${hour(lowHour)} low`, { x: 0, y: 30, size: 14, fill: color.secondary })}
-  ${text(price(low), { x: 85, y: 30, size: 14, fill: low < 0 ? color.negative : emerald[300], weight: 700 })}
-  ${text(`${hour(highHour)} high`, { x: chartWidth - 58, y: 30, size: 14, anchor: 'end', fill: color.secondary })}
-  ${text(price(high), { x: chartWidth, y: 30, size: 14, anchor: 'end', fill: emerald[300], weight: 700 })}
-  ${ticks.trimStart()}
+  ${text(lowLabel, { x: 0, y: 30, size, fill: color.secondary })}
+  ${text(price(low), { x: (lowLabel.length + 1) * size * ADVANCE, y: 30, size, fill: lowColor, weight: 700 })}
+  ${text(highLabel, { x: chartWidth - (price(high).length + 1) * size * ADVANCE, y: 30, size, anchor: 'end', fill: color.secondary })}
+  ${text(price(high), { x: chartWidth, y: 30, size, anchor: 'end', fill: highColor, weight: 700 })}
+  ${ticks}
   <path d="${line}V${zero}H${x(0)}Z" fill="url(#area)"/>
-  <path d="M${x(0)} ${zero}H${x(24)}" stroke="${color.secondary}" stroke-opacity=".72"/>
+  <path d="M${x(0)} ${zero}H${x(prices.length)}" stroke="${color.secondary}" stroke-opacity=".72"/>
   ${text('0', { x: x(0) + 4, y: zero - 5, size: 12, fill: color.secondary })}
   <g fill="none" stroke-width="2.4" stroke-linejoin="round">
     <use href="#prices" stroke="${emerald[300]}"/>
     <use href="#prices" stroke="${color.negative}" clip-path="url(#negative)"/>${animated ? `
     <use href="#prices" stroke="white" stroke-width="3.4" mask="url(#beam)"/>` : ''}
   </g>
-  <circle cx="${x(lowHour + .5)}" cy="${y(low)}" r="3.5" fill="${low < 0 ? color.negative : emerald[300]}"/>
-  <circle cx="${x(highHour + .5)}" cy="${y(high)}" r="8" fill="none" stroke="${emerald[300]}"/>
-  <circle cx="${x(highHour + .5)}" cy="${y(high)}" r="3.5" fill="${emerald[200]}"/>
+  <circle cx="${x(lowIndex + .5)}" cy="${y(low)}" r="3.5" fill="${lowColor}"/>
+  <circle cx="${x(highIndex + .5)}" cy="${y(high)}" r="8" fill="none" stroke="${highColor}"/>
+  <circle cx="${x(highIndex + .5)}" cy="${y(high)}" r="3.5" fill="${highColor}"/>
   <g font-family="${display}">
     ${text(`${timeZone} · ${source} · ${license}`, { x: 0, y: narrow ? 188 : 206, size: narrow ? 12 : 13, fill: color.secondary })}
   </g>

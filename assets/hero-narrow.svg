@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="344" height="354" viewBox="0 0 344 354" role="img" aria-label="Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
-<title>Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 07 Jul 2024, CEST. Low −11.51 EUR/MWh at 11:00, high 159.88 EUR/MWh at 20:00.</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="354" viewBox="0 0 344 354" role="img" aria-label="Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 13 Dec 2026, CET. Low 104.24 EUR/MWh at 00:00, high 477.11 EUR/MWh at 16:15." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
+<title>Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 13 Dec 2026, CET. Low 104.24 EUR/MWh at 00:00, high 477.11 EUR/MWh at 16:15.</title>
 <defs>
 <linearGradient id="back" x2="1" y2=".3">
   <stop stop-color="#0e1c21"/><stop offset="1" stop-color="#0c2323"/>
@@ -7,8 +7,8 @@
 <linearGradient id="area" x2="0" y2="1">
   <stop stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity=".02"/>
 </linearGradient>
-<clipPath id="negative"><rect y="135.56" width="304" height="110"/></clipPath>
-<path id="prices" d="M8 108.23H20V102.76H32V99.38H44V102H56V102.53H68V101.79H80V100.3H92V106.9H104V119.1H116V135.56H128V139.31H140V141H152V136.5H164V134.38H176V112.45H188V97.66H200V88.71H212V78.6H224V73.63H236V62.28H248V60H260V60.27H272V77.57H284V85.46H296"/>
+<clipPath id="negative"><rect y="141" width="304" height="110"/></clipPath>
+<path id="prices" d="M8 123.3H11V121.79H14V121.79H17V121.33H20V121.35H23V121.56H26V121.25H29V120.41H32V121.02H35V121.02H38V121.03H41V121.02H44V121.25H47V121.25H50V121.4H53V121.56H56V121.4H59V121.79H62V122.29H65V121.79H68V121.25H71V121.4H74V121.4H77V121.79H80V123.3H83V122.6H86V121.56H89V121.56H92V120.57H95V119.96H98V117.08H101V114.71H104V112.77H107V114.23H110V114.53H113V115.35H116V112.81H119V112.73H122V114.31H125V114.08H128V111.1H131V111.83H134V112.54H137V112.6H140V113.09H143V112.7H146V112.4H149V110.91H152V110.64H155V109.63H158V109.21H161V105.18H164V93.53H167V92.9H170V90.21H173V85.4H176V84.58H179V84.26H182V78.55H185V66.71H188V68.75H191V68.71H194V70.27H197V76.99H200V64.03H203V60H206V74.02H209V81.24H212V75.92H215V81.07H218V82.34H221V84.18H224V74.2H227V80.89H230V79.41H233V81.7H236V86.31H239V84.89H242V86.01H245V88.39H248V71.68H251V78.02H254V82.2H257V83.98H260V83.34H263V96.95H266V108.41H269V109.83H272V106.15H275V107.33H278V107.54H281V110.11H284V108.27H287V111.84H290V113.02H293V113.24H296"/>
 <linearGradient id="scan">
   <stop stop-color="white" stop-opacity="0"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
@@ -32,34 +32,34 @@
 <path d="M20 121H324" stroke="#41655c"/>
 <g transform="translate(20 151)">
   <text x="0" y="0" font-size="14" fill="#e6edf3">PL day-ahead · EUR/MWh</text>
-  <text x="304" y="0" font-size="14" fill="#e6edf3" text-anchor="end">07 Jul 2024</text>
-  <text x="0" y="30" font-size="14" fill="#b3c3cc">11:00 low</text>
-  <text x="85" y="30" font-size="14" fill="#ffca98" font-weight="700">−11.51</text>
-  <text x="246" y="30" font-size="14" fill="#b3c3cc" text-anchor="end">20:00 high</text>
-  <text x="304" y="30" font-size="14" fill="#6ee7b7" text-anchor="end" font-weight="700">159.88</text>
+  <text x="304" y="0" font-size="14" fill="#e6edf3" text-anchor="end">13 Dec 2026</text>
+  <text x="0" y="30" font-size="14" fill="#b3c3cc">00:00 low</text>
+  <text x="84" y="30" font-size="14" fill="#6ee7b7" font-weight="700">104.24</text>
+  <text x="245.2" y="30" font-size="14" fill="#b3c3cc" text-anchor="end">16:15 high</text>
+  <text x="304" y="30" font-size="14" fill="#6ee7b7" text-anchor="end" font-weight="700">477.11</text>
   <path d="M8 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
     <text x="8" y="164" font-size="13" fill="#b3c3cc" text-anchor="middle">00</text>
-    <path d="M80 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
+  <path d="M80 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
     <text x="80" y="164" font-size="13" fill="#b3c3cc" text-anchor="middle">06</text>
-    <path d="M152 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
+  <path d="M152 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
     <text x="152" y="164" font-size="13" fill="#b3c3cc" text-anchor="middle">12</text>
-    <path d="M224 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
+  <path d="M224 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
     <text x="224" y="164" font-size="13" fill="#b3c3cc" text-anchor="middle">18</text>
-    <path d="M296 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
+  <path d="M296 51V147" stroke="#41655c" stroke-dasharray="1 3"/>
     <text x="296" y="164" font-size="13" fill="#b3c3cc" text-anchor="middle">24</text>
-  <path d="M8 108.23H20V102.76H32V99.38H44V102H56V102.53H68V101.79H80V100.3H92V106.9H104V119.1H116V135.56H128V139.31H140V141H152V136.5H164V134.38H176V112.45H188V97.66H200V88.71H212V78.6H224V73.63H236V62.28H248V60H260V60.27H272V77.57H284V85.46H296V135.56H8Z" fill="url(#area)"/>
-  <path d="M8 135.56H296" stroke="#b3c3cc" stroke-opacity=".72"/>
-  <text x="12" y="130.56" font-size="12" fill="#b3c3cc">0</text>
+  <path d="M8 123.3H11V121.79H14V121.79H17V121.33H20V121.35H23V121.56H26V121.25H29V120.41H32V121.02H35V121.02H38V121.03H41V121.02H44V121.25H47V121.25H50V121.4H53V121.56H56V121.4H59V121.79H62V122.29H65V121.79H68V121.25H71V121.4H74V121.4H77V121.79H80V123.3H83V122.6H86V121.56H89V121.56H92V120.57H95V119.96H98V117.08H101V114.71H104V112.77H107V114.23H110V114.53H113V115.35H116V112.81H119V112.73H122V114.31H125V114.08H128V111.1H131V111.83H134V112.54H137V112.6H140V113.09H143V112.7H146V112.4H149V110.91H152V110.64H155V109.63H158V109.21H161V105.18H164V93.53H167V92.9H170V90.21H173V85.4H176V84.58H179V84.26H182V78.55H185V66.71H188V68.75H191V68.71H194V70.27H197V76.99H200V64.03H203V60H206V74.02H209V81.24H212V75.92H215V81.07H218V82.34H221V84.18H224V74.2H227V80.89H230V79.41H233V81.7H236V86.31H239V84.89H242V86.01H245V88.39H248V71.68H251V78.02H254V82.2H257V83.98H260V83.34H263V96.95H266V108.41H269V109.83H272V106.15H275V107.33H278V107.54H281V110.11H284V108.27H287V111.84H290V113.02H293V113.24H296V141H8Z" fill="url(#area)"/>
+  <path d="M8 141H296" stroke="#b3c3cc" stroke-opacity=".72"/>
+  <text x="12" y="136" font-size="12" fill="#b3c3cc">0</text>
   <g fill="none" stroke-width="2.4" stroke-linejoin="round">
     <use href="#prices" stroke="#6ee7b7"/>
     <use href="#prices" stroke="#ffca98" clip-path="url(#negative)"/>
     <use href="#prices" stroke="white" stroke-width="3.4" mask="url(#beam)"/>
   </g>
-  <circle cx="146" cy="141" r="3.5" fill="#ffca98"/>
-  <circle cx="254" cy="60" r="8" fill="none" stroke="#6ee7b7"/>
-  <circle cx="254" cy="60" r="3.5" fill="#a7f3d0"/>
+  <circle cx="9.5" cy="123.3" r="3.5" fill="#6ee7b7"/>
+  <circle cx="204.5" cy="60" r="8" fill="none" stroke="#6ee7b7"/>
+  <circle cx="204.5" cy="60" r="3.5" fill="#6ee7b7"/>
   <g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
-    <text x="0" y="188" font-size="12" fill="#b3c3cc">CEST · Bundesnetzagentur | SMARD.de · CC BY 4.0</text>
+    <text x="0" y="188" font-size="12" fill="#b3c3cc">CET · Bundesnetzagentur | SMARD.de · CC BY 4.0</text>
   </g>
 </g>
 </svg>
