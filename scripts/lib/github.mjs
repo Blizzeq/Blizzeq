@@ -21,6 +21,7 @@ async function graphql(query) {
       'User-Agent': 'blizzeq-profile-build',
     },
     body: JSON.stringify({ query }),
+    signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error(`graphql → ${res.status}`);
   const json = await res.json();
