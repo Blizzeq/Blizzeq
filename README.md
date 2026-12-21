@@ -1,5 +1,5 @@
-  <p><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1020px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-narrow-static.svg?v=1a0d095c" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg?v=1ca4fa48" /><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/hero-narrow.svg?v=40de90c3" /><img src="assets/hero.svg?v=0d6c0824" width="100%" alt="Jakub Krasuski · Data Scientist · Energy Trading. PL day-ahead prices on 2026-12-20 (CET, EUR/MWh). Low 54.58, high 228.53." /></picture><br />
-  <sub>15-minute prices via <a href="https://api.energy-charts.info/price?bzn=PL&amp;start=2026-12-20&amp;end=2026-12-20">Energy-Charts</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
+  <p><picture><source media="(max-width: 680px) and (prefers-reduced-motion: reduce), (min-width: 768px) and (max-width: 1020px) and (prefers-reduced-motion: reduce)" srcset="assets/hero-narrow-static.svg?v=06ceea99" /><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-static.svg?v=d179aa57" /><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/hero-narrow.svg?v=c717f5b4" /><img src="assets/hero.svg?v=8b5fe0c9" width="100%" alt="Jakub Krasuski · Data Scientist · Energy Trading. PL day-ahead prices on 2026-12-21 (CET, EUR/MWh). Low 106.38, high 235.60." /></picture><br />
+  <sub>15-minute prices via <a href="https://api.energy-charts.info/price?bzn=PL&amp;start=2026-12-21&amp;end=2026-12-21">Energy-Charts</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
 
 <h2>About</h2>
 
@@ -9,7 +9,7 @@
 
 <h2>GitHub Activity</h2>
 
-<p><picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/stats-narrow.svg?v=909368cc" /><img src="assets/stats.svg?v=199328bc" width="100%" alt="Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub" /></picture></p>
+<p><picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/stats-narrow.svg?v=9da527a5" /><img src="assets/stats.svg?v=83fc444a" width="100%" alt="Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub" /></picture></p>
 
 <h2>Contact</h2>
 
