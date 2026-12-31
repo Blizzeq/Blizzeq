@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { deliveryDay, marketDate } from './lib/market.mjs';
+import { dayQuotes, deliveryDay, marketDate } from './lib/market.mjs';
 import { hero } from './cards/hero.mjs';
 import profile from '../data/profile.json' with { type: 'json' };
 
@@ -9,7 +9,6 @@ function quotes(midnight, count) {
   return {
     unix_seconds: Array.from({ length: count }, (_, i) => start + i * 900),
     price: Array(count).fill(50),
-    unit: 'EUR / MWh',
   };
 }
 
@@ -44,13 +43,22 @@ test('a quarter-hour peak and the last delivery interval are not rounded to hour
   assert.equal(svg.match(/id="prices" d="([^"]+)"/)[1].split('H').length - 1, 96);
 });
 
-test('rejects incomplete, shifted, duplicate or wrongly denominated data', () => {
+test('rejects incomplete, shifted or duplicate data', () => {
   const date = '2026-12-13';
   const data = quotes('2026-12-12T23:00Z', 96);
   assert.throws(() => deliveryDay(date, quotes('2026-12-12T23:00Z', 92)), /complete Warsaw/);
   assert.throws(() => deliveryDay('2026-12-14', data), /complete Warsaw/);
-  assert.throws(() => deliveryDay(date, { ...data, unit: 'PLN/MWh' }), /invalid/);
   assert.throws(() => deliveryDay(date, { ...data, price: data.price.with(3, null) }), /invalid/);
   data.unix_seconds[42] = data.unix_seconds[41];
   assert.throws(() => deliveryDay(date, data), /sequence/);
+});
+
+test('picks one Warsaw day from a weekly file and rejects unpublished prices', () => {
+  const start = Date.parse('2026-12-27T23:00Z');
+  // Two published days followed by one that SMARD has not filled in yet.
+  const series = Array.from({ length: 288 }, (_, i) => [start + i * 900000, i < 192 ? i : null]);
+  const market = deliveryDay('2026-12-29', dayQuotes('2026-12-29', series));
+  assert.equal(market.prices[0], 96);
+  assert.equal(market.prices.at(-1), 191);
+  assert.throws(() => deliveryDay('2026-12-30', dayQuotes('2026-12-30', series)), /invalid/);
 });

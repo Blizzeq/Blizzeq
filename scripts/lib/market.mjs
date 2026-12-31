@@ -8,9 +8,8 @@ export function marketDate(now) {
   return day.format(now);
 }
 
-export function deliveryDay(date, { unix_seconds: starts, price: prices, unit }) {
-  if (unit?.replaceAll(' ', '') !== 'EUR/MWh' || !Array.isArray(prices) ||
-      !Array.isArray(starts) || starts.length !== prices.length ||
+export function deliveryDay(date, { unix_seconds: starts, price: prices }) {
+  if (!Array.isArray(prices) || !Array.isArray(starts) || starts.length !== prices.length ||
       ![92, 96, 100].includes(prices.length) || !prices.every(Number.isFinite)) {
     throw new Error(`Incomplete or invalid PL day-ahead prices for ${date}`);
   }
@@ -32,17 +31,36 @@ export function deliveryDay(date, { unix_seconds: starts, price: prices, unit })
   };
 }
 
+/** Pick one Warsaw day from a SMARD weekly file of [milliseconds, price] pairs. */
+export function dayQuotes(date, series) {
+  const rows = series.filter(([ms]) => marketDate(ms) === date);
+  return { unix_seconds: rows.map(([ms]) => ms / 1000), price: rows.map(([, price]) => price) };
+}
+
+async function getJson(url, attempts = 4) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': 'Blizzeq-profile/1.0 (+https://github.com/Blizzeq/Blizzeq)' },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } catch (err) {
+      if (attempt === attempts) throw new Error(`${url}: ${err.message}`, { cause: err });
+      console.warn(`· market: attempt ${attempt} failed (${err.message}), retrying`);
+      await new Promise(resolve => setTimeout(resolve, attempt * 5000));
+    }
+  }
+}
+
 export async function fetchMarket(config) {
   const date = marketDate(new Date());
-  const url = `https://api.energy-charts.info/price?bzn=${config.zone}&start=${date}&end=${date}`;
-  const response = await fetch(url, {
-    headers: { 'User-Agent': 'Blizzeq-profile/1.0 (+https://github.com/Blizzeq/Blizzeq)' },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!response.ok) throw new Error(`Energy-Charts ${date}: HTTP ${response.status}`);
-  const data = await response.json();
-  if (!data.license_info?.includes(config.license) || !data.license_info.includes(config.source)) {
-    throw new Error('Energy-Charts attribution changed; review the source and license before publishing');
-  }
-  return { ...config, url, ...deliveryDay(date, data) };
+  // SMARD lists every bidding zone's price series under the DE region.
+  const base = `https://www.smard.de/app/chart_data/${config.series}/DE`;
+  const { timestamps } = await getJson(`${base}/index_quarterhour.json`);
+  // Files are weekly and named after the millisecond their week starts.
+  const week = timestamps.findLast(ms => marketDate(ms) <= date);
+  const { series } = await getJson(`${base}/${config.series}_DE_quarterhour_${week}.json`);
+  return { ...config, ...deliveryDay(date, dayQuotes(date, series)) };
 }

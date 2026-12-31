@@ -129,10 +129,10 @@ function readme() {
     return `<picture>${still}${source(narrow.join(', '), `${name}-narrow`)}<img src="assets/${name}.svg" width="100%" alt="${esc(alt)}" /></picture>`;
   }
   const { identity, market, about, stack } = profile;
-  const { zone, date, timeZone, unit, license, licenseUrl, url } = market;
+  const { zone, date, timeZone, unit, license, licenseUrl, sourceUrl } = market;
   const heroAlt = `${identity.name} · ${identity.role}. ${zone} day-ahead prices on ${date} (${timeZone}, ${unit}). Low ${Math.min(...market.prices).toFixed(2)}, high ${Math.max(...market.prices).toFixed(2)}.`;
   return `  <p>${picture('hero', heroAlt)}<br />
-  <sub>15-minute prices via <a href="${esc(url)}">Energy-Charts</a> · <a href="${esc(licenseUrl)}">${esc(license)}</a></sub></p>
+  <sub>15-minute prices via <a href="${esc(sourceUrl)}">SMARD.de</a> · <a href="${esc(licenseUrl)}">${esc(license)}</a></sub></p>
 
 <h2>About</h2>
 
