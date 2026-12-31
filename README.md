@@ -9,7 +9,7 @@
 
 <h2>GitHub Activity</h2>
 
-<p><picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/stats-narrow.svg?v=d836c42d" /><img src="assets/stats.svg?v=34689ebe" width="100%" alt="Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub" /></picture></p>
+<p><picture><source media="(max-width: 680px), (min-width: 768px) and (max-width: 1020px)" srcset="assets/stats-narrow.svg?v=f18f0d8a" /><img src="assets/stats.svg?v=5db789d3" width="100%" alt="Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub" /></picture></p>
 
 <h2>Contact</h2>
 
