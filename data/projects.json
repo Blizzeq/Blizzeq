@@ -64,11 +64,10 @@
   },
   {
     "name": "Prompt Evolution Engine",
-    "text": "Prompts that improve by reading their own mistakes, one generation at a time.",
+    "text": "Prompts that get better by reading their own mistakes, one generation at a time.",
     "repo": "Prompt-Evolution-Engine",
-    "shot": "prompt-evolution.png",
-    "crop": [0, -20, 2560],
-    "draft": true
+    "shot": "prompt-evolution-engine.png",
+    "live": "https://prompt-evolution-engine.vercel.app"
   },
   {
     "name": "LoL data collector",
