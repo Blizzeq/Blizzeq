@@ -11,12 +11,10 @@
   },
   {
     "name": "GridBalance",
-    "text": "A game about keeping a Polish power portfolio in balance. Close, leave open or double.",
+    "text": "A game about the Polish power grid, played on real quarters of an hour from 2026.",
     "repo": "grid-balancing-tool",
     "live": "https://grid-balancing-tool.vercel.app",
-    "shot": "gridbalance.png",
-    "crop": [158, 4, 1334],
-    "lead": [90, 8, 1470]
+    "shot": "grid-balancing-tool.png"
   },
   {
     "name": "Black-Scholes by simulation",
