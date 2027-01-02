@@ -26,10 +26,10 @@
   },
   {
     "name": "KSE demand bench",
-    "text": "Power demand in Poland a day ahead. In 2026 I missed by 328 MW on average, PSE by 439.",
+    "text": "Draw tomorrow’s power demand in Poland. My model misses by 25% less than the operator.",
     "repo": "kse-demand-bench",
-    "shot": { "dark": "kse-dark.png", "light": "kse-light.png" },
-    "crop": [-70, -50, 1596]
+    "shot": "kse-demand-bench.png",
+    "live": "https://blizzeq.github.io/kse-demand-bench/"
   },
   {
     "name": "Pathfinder",
