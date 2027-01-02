@@ -5,9 +5,8 @@
     "repo": "gridpulse",
     "live": "https://gridpulse-eu.vercel.app",
     "shot": "gridpulse.png",
-    "crop": [0, 93, 1534],
-    "lead": [0, 101, 2160],
-    "draft": true
+    "crop": [0, 90, 1524],
+    "lead": [0, 98, 1624]
   },
   {
     "name": "GridBalance",
