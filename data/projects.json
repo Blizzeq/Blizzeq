@@ -35,11 +35,10 @@
   },
   {
     "name": "Pathfinder",
-    "text": "Five search algorithms look for the quickest walk across the High Tatras.",
+    "text": "Five search algorithms look for the quickest walk across real mountains.",
     "repo": "pathfinder",
     "live": "https://pathfinder-dun.vercel.app",
-    "shot": "pathfinder.jpg",
-    "draft": true
+    "shot": "pathfinder.jpg"
   },
   {
     "name": "Graph Viz",
