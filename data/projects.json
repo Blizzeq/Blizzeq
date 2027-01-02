@@ -52,7 +52,7 @@
     "text": "Eleven sorting algorithms as woven cloth. A longer cloth took more work.",
     "repo": "woven-sorts",
     "shot": "woven-sorts.png",
-    "draft": true
+    "live": "https://sort-vizualzation.vercel.app/"
   },
   {
     "name": "Neuro Racer Lab",
