@@ -8,7 +8,7 @@
     "linkedinLabel": "LinkedIn",
     "email": "kj.krasuski.mail@gmail.com"
   },
-  "about": "I build data pipelines and APIs for energy trading and reconcile data across systems. Outside work, I build tools for power markets and experiment with applied AI.",
+  "about": "At work I build data pipelines and APIs for energy trading and reconcile data across systems. In my own time I forecast Polish power demand and build apps about power markets and algorithms.",
   "stack": ["Python", "SQL", "dbt", "Snowflake", "BigQuery", "GCP"],
   "market": {
     "zone": "PL",
@@ -18,5 +18,6 @@
     "sourceUrl": "https://www.smard.de/en",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-  }
+  },
+  "openSource": ["PyPSA", "pandapower", "emhass", "pandas-stubs", "statsmodels"]
 }

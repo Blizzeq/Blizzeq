@@ -26,7 +26,7 @@ const argv = process.argv.slice(2);
 const timeIdx = argv.indexOf('--time');
 const budget = timeIdx >= 0 ? Number(argv[timeIdx + 1]) : 4000;
 const width = argv.includes('--mobile') ? 420 : 1040;
-const args = argv.filter((a, i) => !a.startsWith('--') && i !== timeIdx + 1);
+const args = argv.filter((a, i) => !a.startsWith('--') && (timeIdx < 0 || i !== timeIdx + 1));
 
 let files = args;
 if (argv.includes('--all') || files.length === 0) {

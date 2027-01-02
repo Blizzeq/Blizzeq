@@ -1,0 +1,81 @@
+[
+  {
+    "name": "GridPulse",
+    "text": "European power prices as a relief map. The higher the land, the dearer the electricity.",
+    "repo": "gridpulse",
+    "live": "https://gridpulse-eu.vercel.app",
+    "shot": "gridpulse.png",
+    "crop": [0, 93, 1534],
+    "lead": [0, 101, 2160],
+    "draft": true
+  },
+  {
+    "name": "GridBalance",
+    "text": "A game about keeping a Polish power portfolio in balance. Close, leave open or double.",
+    "repo": "grid-balancing-tool",
+    "live": "https://grid-balancing-tool.vercel.app",
+    "shot": "gridbalance.png",
+    "crop": [158, 4, 1334],
+    "lead": [90, 8, 1470]
+  },
+  {
+    "name": "Black-Scholes by simulation",
+    "text": "What an option is worth, from the formula and from 10,000 simulated price paths.",
+    "repo": "black-scholes-viz",
+    "live": "https://blizzeq.github.io/black-scholes-viz/",
+    "shot": "black-scholes.png",
+    "crop": [50, 92, 1950]
+  },
+  {
+    "name": "KSE demand bench",
+    "text": "Power demand in Poland a day ahead. In 2026 I missed by 328 MW on average, PSE by 439.",
+    "repo": "kse-demand-bench",
+    "shot": { "dark": "kse-dark.png", "light": "kse-light.png" },
+    "crop": [-70, -50, 1596]
+  },
+  {
+    "name": "Pathfinder",
+    "text": "Five search algorithms look for the quickest walk across the High Tatras.",
+    "repo": "pathfinder",
+    "live": "https://pathfinder-dun.vercel.app",
+    "shot": "pathfinder.jpg",
+    "draft": true
+  },
+  {
+    "name": "Graph Viz",
+    "text": "Five questions that made graph theory, each on a map you can change.",
+    "repo": "graph-viz",
+    "live": "https://graph-viz-one.vercel.app",
+    "shot": "graph-viz.png"
+  },
+  {
+    "name": "Woven Sorts",
+    "text": "Eleven sorting algorithms as woven cloth. A longer cloth took more work.",
+    "repo": "woven-sorts",
+    "shot": "woven-sorts.png",
+    "draft": true
+  },
+  {
+    "name": "Neuro Racer Lab",
+    "text": "Neural networks learn to drive by evolution. Then you race the best one.",
+    "repo": "neuro-racer-lab",
+    "live": "https://neuro-racer-lab.vercel.app",
+    "shot": "neuro-racer.png",
+    "draft": true
+  },
+  {
+    "name": "Prompt Evolution Engine",
+    "text": "Prompts that improve by reading their own mistakes, one generation at a time.",
+    "repo": "Prompt-Evolution-Engine",
+    "shot": "prompt-evolution.png",
+    "crop": [0, -20, 2560],
+    "draft": true
+  },
+  {
+    "name": "LoL data collector",
+    "text": "Turns League of Legends matches into a report. The chart shows simulated games.",
+    "repo": "league-of-legends-data-collector",
+    "shot": "lol-collector.png",
+    "crop": [30, 600, 2270]
+  }
+]

@@ -54,13 +54,37 @@ async function getJson(url, attempts = 4) {
   }
 }
 
-export async function fetchMarket(config) {
-  const date = marketDate(new Date());
+/**
+ * Today's prices, or the newest complete day of the last week when today's are
+ * not out yet. The chart prints its own date, so an older day is never passed
+ * off as today, and a late publication cannot hold back a new project.
+ */
+export async function fetchMarket(config, now = new Date(), load = getJson) {
   // SMARD lists every bidding zone's price series under the DE region.
   const base = `https://www.smard.de/app/chart_data/${config.series}/DE`;
-  const { timestamps } = await getJson(`${base}/index_quarterhour.json`);
-  // Files are weekly and named after the millisecond their week starts.
-  const week = timestamps.findLast(ms => marketDate(ms) <= date);
-  const { series } = await getJson(`${base}/${config.series}_DE_quarterhour_${week}.json`);
-  return { ...config, ...deliveryDay(date, dayQuotes(date, series)) };
+  const { timestamps } = await load(`${base}/index_quarterhour.json`);
+  const weeks = new Map();
+  const today = Date.parse(marketDate(now));
+  let newest;
+  for (let back = 0; back < 7; back++) {
+    // Calendar dates, because a day in spring has 23 hours.
+    const date = new Date(today - back * 86400000).toISOString().slice(0, 10);
+    // Files are weekly and named after the millisecond their week starts.
+    const week = timestamps.findLast(ms => marketDate(ms) <= date);
+    if (!weeks.has(week)) {
+      weeks.set(week, (await load(`${base}/${config.series}_DE_quarterhour_${week}.json`)).series);
+    }
+    try {
+      return deliveryDay(date, dayQuotes(date, weeks.get(week)));
+    } catch (err) {
+      console.warn(`· market: ${err.message}`);
+      newest ??= err;
+    }
+  }
+  throw newest;
+}
+
+/** Whole days between the delivery day on the chart and today in Warsaw. */
+export function daysOld(date, now = new Date()) {
+  return Math.round((Date.parse(marketDate(now)) - Date.parse(date)) / 86400000);
 }

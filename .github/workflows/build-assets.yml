@@ -1,24 +1,26 @@
 name: Build profile assets
 
-# Regenerates every SVG the README embeds, plus the README itself, and commits
-# the result. The README never points at a third-party image service, so it
-# cannot break when somebody else's deployment goes down.
+# Regenerates the README and every image in it, and commits the result.
 
 on:
   schedule:
     # Switch delivery days after Warsaw midnight, including summer time.
     - cron: "7 0 * * *"
       timezone: "Europe/Warsaw"
-    # Keep the morning stats refresh as a second attempt if prices were unavailable.
-    - cron: "20 3 * * *"
+    # Two more attempts for days when the prices were late.
+    - cron: "20 5 * * *"
+      timezone: "Europe/Warsaw"
+    - cron: "20 15 * * *"
+      timezone: "Europe/Warsaw"
   workflow_dispatch:
   push:
     branches: [main]
     # Generated outputs must not retrigger the job.
     paths:
       - "scripts/**"
-      - "!scripts/preview.html"
       - "data/profile.json"
+      - "data/projects.json"
+      - "data/shots/**"
       - ".github/workflows/build-assets.yml"
 
 permissions:
@@ -33,28 +35,46 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: "22"
+          # A run that waited in the queue starts from the commit of the run
+          # before it, not from the older one that triggered it.
+          ref: ${{ github.ref_name }}
 
-      - name: Check Warsaw delivery days
-        run: node --test scripts/market.test.mjs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Test
+        run: node --test scripts/*.test.mjs
+
+      - name: Crop new screenshots
+        # Exit code 3 means a screenshot changed and Pillow is missing.
+        run: |
+          python3 scripts/pictures.py && exit 0 || code=$?
+          [ "$code" -eq 3 ] || exit "$code"
+          python3 -m pip install --user --break-system-packages pillow
+          python3 scripts/pictures.py
 
       - name: Generate assets
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: build
         run: node scripts/build.mjs
 
       - name: Commit if anything changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets README.md scripts/preview.html data/github-cache.json
+          git add assets README.md data/pictures data/market-cache.json
           if git diff --staged --quiet; then
             echo "No changes."
             exit 0
           fi
           git commit -m "chore(profile): refresh generated assets [skip ci]"
+          git pull --rebase
           git push
+
+      - name: Report a dead price source
+        if: steps.build.outputs.stale == 'true'
+        run: |
+          echo "::error::The page is published, but its prices are more than three days old."
+          exit 1

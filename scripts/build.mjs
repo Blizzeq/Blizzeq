@@ -1,155 +1,164 @@
 #!/usr/bin/env node
-// Generates every image the profile README uses.
+// Generates the profile README and every image it uses.
 //
-// Nothing here talks to a third-party image service at render time: the README
-// only ever points at files committed in this repo, so it cannot break because
-// somebody else's deployment went down. That is the whole reason this exists —
-// the previous README lost its project cards and stats card to a 503 from a
-// public github-readme-stats instance.
+// The README only points at files committed in this repository, so it cannot
+// break because somebody else's image service went down.
 
-import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { readFile, writeFile, mkdir, readdir, rm, appendFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 import { hero } from './cards/hero.mjs';
-import { stats as statsCard } from './cards/stats.mjs';
-import { badge } from './cards/contact.mjs';
-import { fetchAll } from './lib/github.mjs';
-import { fetchMarket } from './lib/market.mjs';
+import { projectCard, layouts } from './cards/project.mjs';
+import { fetchMarket, daysOld } from './lib/market.mjs';
+import { pictureFiles, readyProjects, slug } from './lib/projects.mjs';
 import { esc } from './lib/svg.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const assets = join(root, 'assets');
-const cachePath = join(root, 'data', 'github-cache.json');
+const data = (...path) => join(root, 'data', ...path);
+const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 
-const profile = JSON.parse(await readFile(join(root, 'data', 'profile.json'), 'utf8'));
-// Validate the delivery day before writing anything. On failure Actions
-// keeps the last published chart with its original date and reports the error.
-profile.market = await fetchMarket(profile.market);
-console.log(`· PL day-ahead: ${profile.market.date}, ${profile.market.prices.length} quarters`);
+const profile = await readJson(data('profile.json'));
+const projects = readyProjects(await readJson(data('projects.json')), data('shots'));
+// Crops and shrinks the screenshots. Does nothing when none of them changed.
+execFileSync('python3', [join(root, 'scripts', 'pictures.py')], { stdio: 'inherit' });
 
-async function loadStats() {
+const market = { ...profile.market, ...await loadMarket() };
+console.log(`· PL day-ahead: ${market.date}, ${market.prices.length} quarters`);
+
+/** The price source may be late or down. Neither may keep a project off the page. */
+async function loadMarket() {
+  const cache = data('market-cache.json');
+  let day;
   try {
-    const data = await fetchAll();
-    await writeFile(cachePath, `${JSON.stringify(data, null, 2)}\n`);
-    console.log('· github: fetched live');
-    return data;
+    day = await fetchMarket(profile.market);
+    await writeFile(cache, `${JSON.stringify(day)}\n`);
   } catch (err) {
-    if (existsSync(cachePath)) {
-      console.warn(`· github: ${err.message}\n  falling back to committed cache`);
-      return JSON.parse(await readFile(cachePath, 'utf8'));
-    }
-    throw new Error(`No GitHub data and no cache to fall back on: ${err.message}`);
+    console.warn(`· market: ${err.message}\n  using the last published day`);
+    day = await readJson(cache);
   }
+  // The workflow publishes first and fails afterwards, so a dead source is noticed.
+  if (daysOld(day.date) > 3 && process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, 'stale=true\n');
+  return day;
 }
 
-const written = [];
+const written = new Set();
 async function emit(name, svg) {
   await writeFile(join(assets, name), svg);
-  written.push({ name, bytes: svg.length, hash: createHash('sha256').update(svg).digest('hex').slice(0, 8) });
-}
-
-/**
- * Stamp every asset URL with a hash of that asset's own bytes.
- *
- * GitHub serves README images through its camo proxy, which caches by URL.
- * These URLs are stable filenames, so a regenerated asset can keep rendering
- * the *old* picture long after the new bytes are committed — the fix is on
- * GitHub, the reader still sees the bug. That is not hypothetical: it is how
- * the cursor timing fix landed, verified correct in the file and in a browser,
- * and still wrong on the profile page.
- *
- * A content hash gives changed assets a new URL, so camo has to fetch them,
- * while assets that did not change keep their URL and their cache entry. The
- * build stays deterministic, so this adds no churn on its own.
- */
-function stamp(markup) {
-  const hashes = new Map(written.map((w) => [w.name, w.hash]));
-  return markup.replace(/(?:src|srcset)="((?:\.\.\/)?assets\/)([\w.-]+\.svg)"/g, (whole, dir, file) => {
-    const hash = hashes.get(file);
-    return hash ? whole.replace(`${dir}${file}`, `${dir}${file}?v=${hash}`) : whole;
-  });
+  written.add(name);
+  console.log(`  ${name.padEnd(44)} ${(Buffer.byteLength(svg) / 1024).toFixed(1)} kB`);
 }
 
 await mkdir(assets, { recursive: true });
-const data = await loadStats();
+for (const [name, variant] of [['hero', 'desktop'], ['hero-middle', 'middle'], ['hero-narrow', 'narrow']]) {
+  await emit(`${name}.svg`, hero({ ...profile, market }, variant));
+  await emit(`${name}-static.svg`, hero({ ...profile, market }, variant, false));
+}
 
-await emit('hero.svg', hero(profile));
-await emit('hero-narrow.svg', hero(profile, 'narrow'));
-await emit('hero-static.svg', hero(profile, 'desktop', false));
-await emit('hero-narrow-static.svg', hero(profile, 'narrow', false));
+// The order in data/projects.json is the order on the page. The first project
+// takes the whole column, the rest go two in a row. A last one without a
+// neighbour has its text next to the picture, so the page never ends in a hole.
+const [lead, ...rest] = projects;
+const closing = rest.length % 2 ? rest.pop() : undefined;
+const variants = new Map([
+  [lead, ['lead', 'leadMiddle', 'card', 'small']],
+  ...rest.map((p) => [p, ['card', 'small']]),
+  ...(closing ? [[closing, ['row', 'rowMiddle', 'card', 'small']]] : []),
+]);
+for (const [project, names] of variants) {
+  for (const variant of names) {
+    const pictures = await Promise.all(pictureFiles(project, layouts[variant].picture).map((file) =>
+      readFile(data('pictures', file), 'base64')));
+    await emit(`${slug(project)}-${variant}.svg`, projectCard(project, variant, pictures));
+  }
+}
+await emit('gap.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1"/>\n');
 
-await emit('stats.svg', statsCard(data));
-await emit('stats-narrow.svg', statsCard(data, 'narrow'));
-
-const { linkedin, linkedinLabel, email } = profile.identity;
-const contacts = [
-  { file: 'contact-linkedin.svg', icon: 'linkedin', label: linkedinLabel, title: 'LinkedIn', href: `https://www.linkedin.com/in/${linkedin}/` },
-  { file: 'contact-email.svg', icon: 'mail', label: email, title: 'Email', href: `mailto:${email}` },
-];
-for (const c of contacts) await emit(c.file, badge(c));
-
-// The README is generated too, so the card files, links and group headings can
-// never drift from data/profile.json — editing that one file is the whole
-// maintenance story.
-await writeFile(join(root, 'README.md'), stamp(readme()));
-
-// A review page mirroring the README layout, so what gets checked locally is
-// what ships. Regenerated on every build so it cannot go stale.
+await writeFile(join(root, 'README.md'), readme());
 await writeFile(join(root, 'scripts', 'preview.html'), previewPage());
 
-// Drop assets this build no longer produces, so renaming or removing a project
-// cannot leave an orphan file behind that the README quietly stops using.
-const keep = new Set(written.map((w) => w.name));
+// Drop what this build no longer produces, so a renamed or removed project
+// leaves nothing behind. Everything in assets/ is generated.
 for (const file of await readdir(assets)) {
-  if (file.endsWith('.svg') && !keep.has(file)) {
+  if (!written.has(file)) {
     await rm(join(assets, file));
     console.log(`· removed stale asset: ${file}`);
   }
 }
 
-for (const { name, bytes } of written) {
-  console.log(`  ${name.padEnd(40)} ${(bytes / 1024).toFixed(1)} kB`);
-}
-const total = written.reduce((s, w) => s + w.bytes, 0);
-console.log(`\n${written.length} assets · ${(total / 1024).toFixed(0)} kB total`);
-
 function readme() {
-  // GitHub adds its profile sidebar at 768px, narrowing the README again.
-  const narrow = ['(max-width: 680px)', '(min-width: 768px) and (max-width: 1020px)'];
-  const source = (media, name) => `<source media="${media}" srcset="assets/${name}.svg" />`;
-  function picture(name, alt) {
-    // An SVG in an img does not always inherit the page's motion preference.
-    const reduce = '(prefers-reduced-motion: reduce)';
-    const still = name === 'hero'
-      ? source(narrow.map(q => `${q} and ${reduce}`).join(', '), 'hero-narrow-static') + source(reduce, 'hero-static')
-      : '';
-    return `<picture>${still}${source(narrow.join(', '), `${name}-narrow`)}<img src="assets/${name}.svg" width="100%" alt="${esc(alt)}" /></picture>`;
-  }
-  const { identity, market, about, stack } = profile;
-  const { zone, date, timeZone, unit, license, licenseUrl, sourceUrl } = market;
-  const heroAlt = `${identity.name} · ${identity.role}. ${zone} day-ahead prices on ${date} (${timeZone}, ${unit}). Low ${Math.min(...market.prices).toFixed(2)}, high ${Math.max(...market.prices).toFixed(2)}.`;
-  return `  <p>${picture('hero', heroAlt)}<br />
-  <sub>15-minute prices via <a href="${esc(sourceUrl)}">SMARD.de</a> · <a href="${esc(licenseUrl)}">${esc(license)}</a></sub></p>
+  const { identity, about, stack, openSource } = profile;
+  const github = `https://github.com/${identity.github}`;
+  const a = (href, inside) => `<a href="${esc(href)}">${inside}</a>`;
 
-<h2>About</h2>
+  // Window widths by how wide GitHub makes the README column in them. At 768 px
+  // the profile sidebar appears and the column shrinks again.
+  const phone = '(max-width: 480px)';                                                         // 280 to 400 px
+  const tablet = '(min-width: 481px) and (max-width: 599px), (min-width: 768px) and (max-width: 899px)'; // 400 to 530 px
+  const laptop = '(min-width: 600px) and (max-width: 767px), (min-width: 900px) and (max-width: 1180px)'; // 520 to 750 px
+
+  // Sources depend on width only. GitHub rewrites any source that also asks for
+  // the colour scheme, and then a phone can get the picture meant for a desktop.
+  const picture = (sources, [file, width], alt) => `<picture>${sources.map(([media, name, w]) =>
+    `<source media="${media}" srcset="assets/${name}.svg" width="${w}" />`).join('')}<img src="assets/${file}.svg" width="${width}" align="top" alt="${esc(alt)}" /></picture>`;
+
+  const { prices, date, timeZone, unit, zone } = market;
+  const heroAlt = `${identity.name}, ${identity.role}, ${identity.location}. ${zone} day-ahead power prices on ${date}, from ${Math.min(...prices).toFixed(2)} to ${Math.max(...prices).toFixed(2)} ${unit}.`;
+  // An SVG in an img does not always inherit the page's motion preference.
+  const still = (media) => media.split(', ').map((q) => `${q} and (prefers-reduced-motion: reduce)`).join(', ');
+  const narrow = `${phone}, ${tablet}`;
+  const header = picture([
+    [still(narrow), 'hero-narrow-static', '100%'],
+    [still(laptop), 'hero-middle-static', '100%'],
+    ['(prefers-reduced-motion: reduce)', 'hero-static', '100%'],
+    [narrow, 'hero-narrow', '100%'],
+    [laptop, 'hero-middle', '100%'],
+  ], ['hero', '100%'], heroAlt);
+
+  const card = (p, [medium, mediumWidth], [large, largeWidth]) => a(p.live ?? `${github}/${p.repo}`, picture([
+    [phone, `${slug(p)}-small`, '100%'],
+    [tablet, `${slug(p)}-card`, '100%'],
+    [laptop, `${slug(p)}-${medium}`, mediumWidth],
+  ], [`${slug(p)}-${large}`, largeWidth], `${p.name}. ${p.text} ${p.live ? 'Opens the live app.' : 'Opens the code.'}`));
+  const full = (p, medium, large) => card(p, [medium, '100%'], [large, '100%']);
+  const half = (p) => card(p, ['small', '49%'], ['card', '49%']);
+  const gap = `<picture><source media="${narrow}" srcset="assets/gap.svg" width="0" /><img src="assets/gap.svg" width="1.9%" alt="" /></picture>`;
+  // One paragraph without spaces. The cards wrap by themselves, two in a row or
+  // one under another, and the space below each of them is part of its picture.
+  const gallery = [
+    full(lead, 'leadMiddle', 'lead'),
+    ...rest.map((p, i) => half(p) + (i % 2 ? '' : gap)),
+    ...(closing ? [full(closing, 'rowMiddle', 'row')] : []),
+  ].join('');
+
+  const live = projects.filter((p) => p.live);
+  const noBreak = (s) => esc(s).replaceAll(' ', '&nbsp;').replaceAll('-', '&#8209;');
+  const list = (items) => new Intl.ListFormat('en-GB').format(items);
+  const pulls = `https://github.com/search?type=pullrequests&q=${encodeURIComponent(`is:pr is:merged is:public author:${identity.github} -user:${identity.github}`)}`;
+
+  return `<p>${header}<br /><sub>Polish day-ahead power prices for every quarter-hour, ${esc(timeZone)}. Data from ${a(market.sourceUrl, esc(market.source))}, ${a(market.licenseUrl, esc(market.license))}.</sub></p>
 
 <p>${esc(about)}</p>
 
-<p><strong>Stack</strong> &nbsp; ${stack.map(esc).join(' · ')}</p>
+<p>${stack.map(esc).join(' · ')}</p>
 
-<h2>GitHub Activity</h2>
+<p>${a(`https://www.linkedin.com/in/${identity.linkedin}/`, esc(identity.linkedinLabel))} · ${a(`mailto:${identity.email}`, esc(identity.email))}</p>
 
-<p>${picture('stats', 'Contributions including private activity, public repositories contributed to, public non-fork repositories owned, and years on GitHub')}</p>
+<h2>Projects</h2>
 
-<h2>Contact</h2>
+<p>${gallery}</p>
 
-<p>${contacts.map((c) => `<a href="${esc(c.href)}"><img src="assets/${c.file}" alt="${esc(c.label)}" /></a>`).join('\n')}</p>
+${live.length ? `<p>You can also read the code of ${list(live.map((p) => a(`${github}/${p.repo}`, noBreak(p.name))))}.</p>` : ''}
+
+<h2>Open source</h2>
+
+<p>I also fix things in energy and data libraries, among them ${list(openSource.map(noBreak))}. ${a(pulls, 'See my merged pull requests')}.</p>
 `;
 }
 
+/** The README on a dark and a light page, for a look before publishing. */
 function previewPage() {
   const content = readme().replaceAll('"assets/', '"../assets/');
   return `<!doctype html>
@@ -157,9 +166,9 @@ function previewPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#222832}
-  article{margin:20px auto;max-width:846px;padding:24px;background:#0d1117;color:#f0f6fc;
+  article{margin:20px auto;max-width:846px;padding:24px;background:#0d1117;color:#f0f6fc;color-scheme:dark;
           --border:#30363d;--link:#4493f8;border:1px solid var(--border);border-radius:8px}
-  .light{background:#fff;color:#1f2328;--border:#d1d9e0;--link:#0969da}
+  .light{background:#fff;color:#1f2328;color-scheme:light;--border:#d1d9e0;--link:#0969da}
   h2{font-size:20px;font-weight:600;line-height:1.25;padding-bottom:.3em;margin:24px 0 16px;border-bottom:1px solid var(--border)}
   p{margin:0 0 16px}
   p:last-child{margin:0}

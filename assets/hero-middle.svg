@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="236" viewBox="0 0 600 236" role="img" aria-label="Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 01 Jan 2027, CET. Low −17.29 EUR/MWh at 11:00, high 141.67 EUR/MWh at 15:45." font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono','DejaVu Sans Mono',monospace">
+<title>Jakub Krasuski · Data Scientist · Energy Trading | PL day-ahead, 01 Jan 2027, CET. Low −17.29 EUR/MWh at 11:00, high 141.67 EUR/MWh at 15:45.</title>
+<defs>
+<linearGradient id="back" x2="1" y2=".3">
+  <stop stop-color="#0e1c21"/><stop offset="1" stop-color="#0c2323"/>
+</linearGradient>
+<linearGradient id="area" x2="0" y2="1">
+  <stop stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity=".02"/>
+</linearGradient>
+<clipPath id="negative"><rect y="141.99" width="298" height="112"/></clipPath>
+<path id="prices" d="M8 86.93H10.94V84.65H13.88V91.5H16.81V84.65H19.75V84.82H22.69V95.7H25.63V102.79H28.56V114.16H31.5V109.8H34.44V111.16H37.38V110.74H40.31V113.63H43.25V118.23H46.19V129.57H49.13V131.52H52.06V123.32H55V113.06H57.94V123.04H60.88V134.96H63.81V129.32H66.75V123.37H69.69V125.05H72.63V133.24H75.56V125.05H78.5V134.09H81.44V134.56H84.38V134.28H87.31V133.54H90.25V134.52H93.19V134.26H96.13V135.04H99.06V134.86H102V133.14H104.94V132.62H107.88V133.35H110.81V135.48H113.75V134.42H116.69V140.39H119.63V140.39H122.56V141.34H125.5V144.42H128.44V148.52H131.38V148.52H134.31V148.52H137.25V152H140.19V150.31H143.13V146.8H146.06V141.99H149V141.34H151.94V136.92H154.88V136.49H157.81V134.96H160.75V135.09H163.69V131.42H166.63V125.61H169.56V107.39H172.5V110.67H175.44V94.92H178.38V84.65H181.31V77.33H184.25V81.52H187.19V78.2H190.13V66.95H193.06V60H196V67.05H198.94V65.93H201.88V66.62H204.81V66.84H207.75V66.54H210.69V70.33H213.63V71.22H216.56V72.85H219.5V75.86H222.44V76.6H225.38V81H228.31V81.82H231.25V82.04H234.19V83.45H237.13V84.13H240.06V87.59H243V82.05H245.94V84.61H248.88V89.29H251.81V90.48H254.75V89.01H257.69V94.38H260.63V93.74H263.56V93.61H266.5V85.6H269.44V87.33H272.38V86.8H275.31V88.9H278.25V88.31H281.19V93.12H284.13V93.9H287.06V95.92H290"/>
+<linearGradient id="scan">
+  <stop stop-color="white" stop-opacity="0"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<mask id="beam" maskUnits="userSpaceOnUse" x="0" y="45" width="298" height="122">
+  <rect class="sweep" x="-90" y="45" width="90" height="122" fill="url(#scan)"/>
+</mask></defs>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .sweep { animation: pass 3.8s ease-in-out }
+  @keyframes pass { to { transform: translateX(388px) } }
+}</style>
+
+<rect x=".5" y=".5" width="599" height="235" rx="13" fill="url(#back)" stroke="#41655c"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+  <text x="24" y="78" fill="#e6edf3" font-size="46" font-weight="700" letter-spacing="-.035em">Jakub</text><text x="24" y="122" fill="#e6edf3" font-size="46" font-weight="700" letter-spacing="-.035em">Krasuski<tspan fill="#6ee7b7">.</tspan></text>
+  <text x="24" y="154" font-size="15" fill="#a7f3d0" font-weight="500">Data Scientist · Energy Trading</text>
+  <text x="24" y="178" font-size="13.5" fill="#b3c3cc">Warsaw, Poland</text>
+</g>
+<path d="M256 26V210" stroke="#41655c"/>
+<g transform="translate(278 38)">
+  <text x="0" y="0" font-size="13" fill="#e6edf3">PL day-ahead · EUR/MWh</text>
+  <text x="298" y="0" font-size="13" fill="#e6edf3" text-anchor="end">01 Jan 2027</text>
+  <text x="0" y="30" font-size="13" fill="#b3c3cc">11:00 low</text>
+  <text x="78" y="30" font-size="13" fill="#ffca98" font-weight="700">−17.29</text>
+  <text x="243.4" y="30" font-size="13" fill="#b3c3cc" text-anchor="end">15:45 high</text>
+  <text x="298" y="30" font-size="13" fill="#6ee7b7" text-anchor="end" font-weight="700">141.67</text>
+  <path d="M8 51V158" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="8" y="176" font-size="12.5" fill="#b3c3cc" text-anchor="middle">00</text>
+  <path d="M78.5 51V158" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="78.5" y="176" font-size="12.5" fill="#b3c3cc" text-anchor="middle">06</text>
+  <path d="M149 51V158" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="149" y="176" font-size="12.5" fill="#b3c3cc" text-anchor="middle">12</text>
+  <path d="M219.5 51V158" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="219.5" y="176" font-size="12.5" fill="#b3c3cc" text-anchor="middle">18</text>
+  <path d="M290 51V158" stroke="#41655c" stroke-dasharray="1 3"/>
+    <text x="290" y="176" font-size="12.5" fill="#b3c3cc" text-anchor="middle">24</text>
+  <path d="M8 86.93H10.94V84.65H13.88V91.5H16.81V84.65H19.75V84.82H22.69V95.7H25.63V102.79H28.56V114.16H31.5V109.8H34.44V111.16H37.38V110.74H40.31V113.63H43.25V118.23H46.19V129.57H49.13V131.52H52.06V123.32H55V113.06H57.94V123.04H60.88V134.96H63.81V129.32H66.75V123.37H69.69V125.05H72.63V133.24H75.56V125.05H78.5V134.09H81.44V134.56H84.38V134.28H87.31V133.54H90.25V134.52H93.19V134.26H96.13V135.04H99.06V134.86H102V133.14H104.94V132.62H107.88V133.35H110.81V135.48H113.75V134.42H116.69V140.39H119.63V140.39H122.56V141.34H125.5V144.42H128.44V148.52H131.38V148.52H134.31V148.52H137.25V152H140.19V150.31H143.13V146.8H146.06V141.99H149V141.34H151.94V136.92H154.88V136.49H157.81V134.96H160.75V135.09H163.69V131.42H166.63V125.61H169.56V107.39H172.5V110.67H175.44V94.92H178.38V84.65H181.31V77.33H184.25V81.52H187.19V78.2H190.13V66.95H193.06V60H196V67.05H198.94V65.93H201.88V66.62H204.81V66.84H207.75V66.54H210.69V70.33H213.63V71.22H216.56V72.85H219.5V75.86H222.44V76.6H225.38V81H228.31V81.82H231.25V82.04H234.19V83.45H237.13V84.13H240.06V87.59H243V82.05H245.94V84.61H248.88V89.29H251.81V90.48H254.75V89.01H257.69V94.38H260.63V93.74H263.56V93.61H266.5V85.6H269.44V87.33H272.38V86.8H275.31V88.9H278.25V88.31H281.19V93.12H284.13V93.9H287.06V95.92H290V141.99H8Z" fill="url(#area)"/>
+  <path d="M8 141.99H290" stroke="#b3c3cc" stroke-opacity=".72"/>
+  <text x="12" y="136.99" font-size="12" fill="#b3c3cc">0</text>
+  <g fill="none" stroke-width="2.4" stroke-linejoin="round">
+    <use href="#prices" stroke="#6ee7b7"/>
+    <use href="#prices" stroke="#ffca98" clip-path="url(#negative)"/>
+    <use href="#prices" stroke="white" stroke-width="3.4" mask="url(#beam)"/>
+  </g>
+  <circle cx="138.72" cy="152" r="3.5" fill="#ffca98"/>
+  <circle cx="194.53" cy="60" r="8" fill="none" stroke="#6ee7b7"/>
+  <circle cx="194.53" cy="60" r="3.5" fill="#6ee7b7"/>
+</g>
+</svg>
